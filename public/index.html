@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>BMGOHACKER Control Center v1.0.0</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header class="top-bar">
+    <div class="brand">
+      <h1 class="rgb-text">BMGOHACKER</h1>
+      <span class="subtitle">Auto-Notifier Control Center v1.0.0</span>
+    </div>
+    <div class="status-pill online" id="botStatusPill">● ONLINE</div>
+  </header>
+
+  <nav class="mobile-nav">
+    <button class="nav-btn active" onclick="showTab('dashboard')">Dashboard</button>
+    <button class="nav-btn" onclick="showTab('discord')">Discord</button>
+    <button class="nav-btn" onclick="showTab('customize')">Customize</button>
+    <button class="nav-btn" onclick="showTab('logs')">Logs</button>
+  </nav>
+
+  <main class="container">
+    <!-- DASHBOARD TAB -->
+    <section id="dashboard" class="tab-content active">
+      <div class="stats-grid">
+        <div class="card stat-card">
+          <span class="label">YouTube</span>
+          <span class="value status-ok" id="ytStatus">Connected</span>
+        </div>
+        <div class="card stat-card">
+          <span class="label">Discord</span>
+          <span class="value status-ok" id="dcStatus">Connected</span>
+        </div>
+        <div class="card stat-card">
+          <span class="label">Videos Detected</span>
+          <span class="value" id="totalVideos">0</span>
+        </div>
+        <div class="card stat-card">
+          <span class="label">Announcements Sent</span>
+          <span class="value" id="totalSent">0</span>
+        </div>
+      </div>
+
+      <div class="card rgb-border">
+        <h2>Latest Upload</h2>
+        <div class="latest-video">
+          <p id="latestTitle">Waiting for new upload from @BMGOHacker123...</p>
+          <small id="lastTimestamp">Last notification: Never</small>
+        </div>
+        <button class="btn rgb-btn" onclick="checkNow()">Check Now</button>
+      </div>
+    </section>
+
+    <!-- DISCORD TAB -->
+    <section id="discord" class="tab-content">
+      <div class="card rgb-border">
+        <h2>Discord Webhook Setup</h2>
+        <label for="webhookUrl">Webhook URL (kept secure on backend)</label>
+        <input type="password" id="webhookUrl" placeholder="https://discord.com/api/webhooks/..." />
+        <div class="btn-row">
+          <button class="btn btn-primary" onclick="saveWebhook()">Connect</button>
+          <button class="btn btn-secondary" onclick="testWebhook()">Test Webhook</button>
+          <button class="btn btn-danger" onclick="disconnectWebhook()">Disconnect</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- CUSTOMIZE TAB -->
+    <section id="customize" class="tab-content">
+      <div class="card rgb-border">
+        <h2>Announcement Settings</h2>
+        <label for="botName">Bot Name</label>
+        <input type="text" id="botName" value="BMGOHACKER Bot" oninput="updatePreview()" />
+
+        <label for="embedTitle">Embed Title</label>
+        <input type="text" id="embedTitle" value="🚨 NEW VIDEO JUST DROPPED!" oninput="updatePreview()" />
+
+        <label for="embedDesc">Embed Description</label>
+        <textarea id="embedDesc" rows="4" oninput="updatePreview()">🔥 BMGOHACKER HAS UPLOADED!
+
+👀 Don't miss the new upload.
+
+❤️ LIKE | 🔔 SUBSCRIBE | ↗️ SHARE</textarea>
+
+        <label for="hashtags">Hashtags</label>
+        <input type="text" id="hashtags" value="#BMGOHACKER #Gaming" oninput="updatePreview()" />
+
+        <label for="footerText">Footer Text</label>
+        <input type="text" id="footerText" value="BMGOHACKER Auto-Notifier v1.0.0" oninput="updatePreview()" />
+
+        <label for="embedColor">Embed Color</label>
+        <input type="color" id="embedColor" value="#00ffcc" oninput="updatePreview()" />
+
+        <div class="toggle-row">
+          <label><input type="checkbox" id="showThumb" checked onchange="updatePreview()" /> Show Thumbnail</label>
+          <label><input type="checkbox" id="showWatchLink" checked onchange="updatePreview()" /> Show Watch Now Link</label>
+        </div>
+
+        <button class="btn rgb-btn" onclick="saveSettings()">Save Settings</button>
+      </div>
+
+      <div class="card">
+        <h2>Live Discord Preview</h2>
+        <div class="discord-preview" id="previewBox">
+          <div class="dc-header">
+            <strong id="prevBotName">BMGOHACKER Bot</strong> <span class="bot-tag">APP</span>
+          </div>
+          <div class="dc-embed" id="prevEmbed">
+            <div class="dc-title" id="prevTitle">🚨 NEW VIDEO JUST DROPPED!</div>
+            <div class="dc-video-title">🎬 Epic Blockman GO Script Showcase!</div>
+            <p class="dc-desc" id="prevDesc"></p>
+            <p class="dc-link" id="prevWatchLink">🔗 <strong>WATCH NOW:</strong> https://youtube.com/@BMGOHacker123</p>
+            <p class="dc-hashtags" id="prevHashtags">#BMGOHACKER #Gaming</p>
+            <div class="dc-thumb" id="prevThumb">Video Thumbnail Preview</div>
+            <div class="dc-footer" id="prevFooter">BMGOHACKER Auto-Notifier v1.0.0</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- LOGS TAB -->
+    <section id="logs" class="tab-content">
+      <div class="card rgb-border">
+        <div class="logs-header">
+          <h2>Activity Logs</h2>
+          <button class="btn btn-secondary btn-sm" onclick="clearLogs()">Clear</button>
+        </div>
+        <div class="log-box" id="logBox"></div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

@@ -3,22 +3,25 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>BMGOHACKER Control Center</title>
+  <title>BMGOHACKER ⚡ God Control Center</title>
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
+  <div class="bg-orb orb-1"></div>
+  <div class="bg-orb orb-2"></div>
+
   <div class="app">
-    <header class="topbar">
+    <header class="topbar glass rgb-border">
       <div>
         <h1 class="rgb-text">BMGOHACKER</h1>
-        <p class="subtitle">Auto-Notifier Control Center v1.0.0</p>
+        <p class="subtitle">GOD-LEVEL AUTO-DETECTOR v2.0</p>
       </div>
-      <span class="badge online">● ONLINE</span>
+      <span class="badge online"><span class="pulse"></span> LIVE</span>
     </header>
 
     <nav class="tabs">
       <button class="tab active" data-tab="dashboard">Dashboard</button>
-      <button class="tab" data-tab="upload">Upload</button>
+      <button class="tab" data-tab="upload">Drop Video</button>
       <button class="tab" data-tab="discord">Discord</button>
       <button class="tab" data-tab="customize">Customize</button>
       <button class="tab" data-tab="logs">Logs</button>
@@ -27,73 +30,90 @@
     <main>
       <section id="tab-dashboard" class="panel active">
         <div class="grid">
-          <div class="card">
-            <span class="label">Latest Video</span>
-            <strong id="latestTitle">Loading...</strong>
+          <div class="card glass rgb-border">
+            <span class="label">Latest Detected Video</span>
+            <strong id="latestTitle">Scanning...</strong>
           </div>
-          <div class="card">
-            <span class="label">Webhook Status</span>
+          <div class="card glass">
+            <span class="label">Auto-Detector Engine</span>
+            <strong id="detectorStatus" class="neon">ACTIVE</strong>
+          </div>
+          <div class="card glass">
+            <span class="label">Next Auto-Scan In</span>
+            <strong id="countdown" class="cyan">05:00</strong>
+          </div>
+          <div class="card glass">
+            <span class="label">Discord Webhook</span>
             <strong id="webhookStatus">Checking...</strong>
           </div>
-          <div class="card">
-            <span class="label">Channel ID</span>
-            <strong id="channelIdDisplay">UCea1df5rwNclWW_1MRIkomQ</strong>
-          </div>
         </div>
-        <button id="checkNowBtn" class="btn primary">Check Now</button>
+        <button id="checkNowBtn" class="btn primary full">⚡ Scan YouTube Now</button>
       </section>
 
       <section id="tab-upload" class="panel">
-        <div class="card">
-          <h2>Upload Video to Discord</h2>
-          <p class="muted">Paste any YouTube video or Shorts link to post it straight to your Discord webhook channel.</p>
+        <div class="card glass rgb-border">
+          <h2>Drop Video to Discord</h2>
+          <p class="muted">Paste a YouTube link or Shorts URL to blast it into Discord instantly.</p>
           <label for="videoUrlInput">YouTube Link</label>
           <input id="videoUrlInput" type="text" placeholder="https://youtu.be/... or watch?v=..." />
           <label for="videoTitleInput">Custom Title (optional)</label>
           <input id="videoTitleInput" type="text" placeholder="Leave blank to auto-fetch" />
-          <button id="uploadVideoBtn" class="btn primary">Upload to Discord</button>
+          <button id="uploadVideoBtn" class="btn primary full">🚀 Send Drop to Discord</button>
           <p id="uploadMsg" class="msg"></p>
         </div>
       </section>
 
       <section id="tab-discord" class="panel">
-        <div class="card">
-          <h2>Discord Webhook</h2>
+        <div class="card glass">
+          <h2>Discord Connection</h2>
           <label for="webhookInput">Webhook URL</label>
           <input id="webhookInput" type="password" placeholder="https://discord.com/api/webhooks/..." />
           <label for="channelInput">YouTube Channel ID</label>
           <input id="channelInput" type="text" value="UCea1df5rwNclWW_1MRIkomQ" />
           <div class="row">
             <button id="saveWebhookBtn" class="btn primary">Connect</button>
-            <button id="testWebhookBtn" class="btn ghost">Test Webhook</button>
+            <button id="testWebhookBtn" class="btn ghost">Test Drop</button>
           </div>
           <p id="discordMsg" class="msg"></p>
         </div>
       </section>
 
       <section id="tab-customize" class="panel">
-        <div class="card">
-          <h2>Embed Customization</h2>
+        <div class="card glass">
+          <h2>God Title & Embed Style</h2>
           <label for="botNameInput">Bot Name</label>
-          <input id="botNameInput" type="text" value="BMGOHACKER Notifier" />
-          <label for="colorInput">Accent Color</label>
+          <input id="botNameInput" type="text" value="BMGOHACKER ⚡" />
+          <label for="headlineInput">Drop Headline</label>
+          <input id="headlineInput" type="text" value="🔥 BMGOHACKER has just dropped a new video! Go watch it now!" />
+          <label for="colorInput">Embed Glow Color</label>
           <input id="colorInput" type="color" value="#00f5a0" />
           <label for="hashtagsInput">Hashtags</label>
-          <input id="hashtagsInput" type="text" value="#BMGOHACKER #NewVideo" />
+          <input id="hashtagsInput" type="text" value="#BMGOHACKER #BlockmanGO #NewVideo" />
           <label for="footerInput">Footer Text</label>
-          <input id="footerInput" type="text" value="BMGOHACKER Auto-Notifier" />
-          <button id="saveSettingsBtn" class="btn primary">Save Settings</button>
+          <input id="footerInput" type="text" value="BMGOHACKER God-Level Auto-Notifier" />
+          <button id="saveSettingsBtn" class="btn primary full">Save God Settings</button>
           <p id="settingsMsg" class="msg"></p>
+        </div>
+
+        <div class="card glass preview-card" id="previewCard">
+          <span class="label">Live Discord Preview</span>
+          <strong id="prevBot">BMGOHACKER ⚡</strong>
+          <p id="prevHeadline" class="preview-headline">🔥 BMGOHACKER has just dropped a new video! Go watch it now!</p>
+          <div class="preview-embed" id="prevEmbed">
+            <strong>🎬 Your Next Viral Video Title</strong>
+            <p class="muted">⚡ A brand-new upload is live! Tap the title above to watch.</p>
+            <small id="prevFooter" class="muted">BMGOHACKER God-Level Auto-Notifier</small>
+          </div>
         </div>
       </section>
 
       <section id="tab-logs" class="panel">
-        <div class="card">
+        <div class="card glass">
           <div class="row between">
-            <h2>Activity Logs</h2>
+            <h2>Live Activity Logs</h2>
             <button id="clearLogsBtn" class="btn ghost small">Clear</button>
           </div>
-          <pre id="logsBox" class="logs">Loading logs...</pre>
+          <pre id="logsBox" class="logs">Booting God-Level Detector...</pre>
         </div>
       </section>
     </main>

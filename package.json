@@ -1,13 +1,13 @@
 {
   "name": "bmgohacker-control-center",
   "version": "1.0.0",
-  "description": "Auto-Notifier System for BMGOHACKER YouTube to Discord",
+  "description": "BMGOHACKER YouTube to Discord Auto-Notifier Control Center",
   "main": "Server/server.js",
   "scripts": {
     "start": "node Server/server.js"
   },
   "dependencies": {
-    "express": "^4.19.2",
+    "express": "^4.21.2",
     "rss-parser": "^3.13.0"
   }
 }
